@@ -25,8 +25,9 @@
 
         <div class="validation-details">
             <div>{{ _('Validation timestamp') }}: {{ h.render_datetime(resource.validation_timestamp, with_hours=True) }}</div>
-            {% if validation.report %}
-            <div>{{ _('Duration') }}: {{ h.validation_dict(validation.report)["stats"]["seconds"] }}s</div>
+            {% set validation_seconds = h.validation_dict(validation.report).get("stats", {}).get("seconds") if validation.report else none %}
+            {% if validation_seconds is not none %}
+            <div>{{ _('Duration') }}: {{ validation_seconds }}s</div>
             {% endif %}
         </div>
 
